@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/estilos.css">
+    <title>Almacén Frutas y Verduras</title>
+</head>
+<body>
+    <div id="componente" class="container-main">
+        <header class="main-header">
+            <h1>Almacén Frutas y Verduras</h1>
+        </header>
+
+        <div class="content-wrapper">
+            <section class="table-section">
+                <table class="table custom-table">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>Cantidad</th>
+                            <th>Descripción</th>
+                            <th>Precio</th>
+                            <th>Importe</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr v-for="(fruta, index) in inventario" :key="index">
+                            <td><button @click="eliminarFruta(index)" class="btn-delete">🗑️</button></td>
+                            <td>
+                                <div class="qty-controls">
+                                    <button @click="cambiarCantidad(index, 1)" class="btn-qty">+</button>
+                                    <input type="number" v-model.number="fruta.cantidad" readonly>
+                                    <button @click="cambiarCantidad(index, -1)" class="btn-qty">-</button>
+                                </div>
+                            </td>
+                            <td>{{ fruta.nombre }}</td>
+                            <td>${{ fruta.precio }}</td>
+                            <td>${{ (fruta.cantidad * fruta.precio).toFixed(2) }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="totals-area">
+                    <p><strong>Frutas: {{ totalFrutas }}</strong></p>
+                    <div class="summary">
+                        <p>Subtotal: ${{ subtotal.toFixed(2) }}</p>
+                        <p>IVA (16%): ${{ iva.toFixed(2) }}</p>
+                        <p class="total-final">Total: ${{ total.toFixed(2) }}</p>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="form-section">
+                <h3>Nueva Fruta</h3>
+                <div class="form-group">
+                    <label>Nombre:</label>
+                    <input type="text" v-model="nuevaFruta.nombre">
+                </div>
+                <div class="form-group">
+                    <label>Cantidad:</label>
+                    <input type="number" v-model.number="nuevaFruta.cantidad">
+                </div>
+                <div class="form-group">
+                    <label>Precio:</label>
+                    <input type="number" v-model.number="nuevaFruta.precio">
+                </div>
+                <button @click="agregarFruta" class="btn-add">Agregar</button>
+            </aside>
+        </div>
+    </div>
+
+    <script src="../js/vue.js"></script>
+    <script src="../js/Script.js"></script>
+</body>
+</html>
